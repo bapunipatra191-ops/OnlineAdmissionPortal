@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Home | Online Admission Portal
+{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-grid"></div>
+    <div class="container position-relative">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 hero-copy">
+                <div class="eyebrow"><span></span> Admissions are open for 2026</div>
+                <h1>Make your next move <em>official.</em></h1>
+                <p class="hero-lede">One focused place to discover the right course, submit your application, and track every step of your admission journey.</p>
+                <div class="hero-actions">
+                    <a href="{% url 'register' %}" class="button button-primary">Start your application <i class="bi bi-arrow-up-right"></i></a>
+                    <a href="{% url 'courses' %}" class="button button-link">Browse courses <i class="bi bi-arrow-right"></i></a>
+                </div>
+                <div class="trust-row"><i class="bi bi-shield-check"></i> Secure student accounts <span></span> <i class="bi bi-clock-history"></i> Apply in minutes</div>
+            </div>
+            <div class="col-lg-6">
+                <div class="portal-preview" aria-label="Application dashboard preview">
+                    <div class="preview-topbar"><span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-url">portal / application</span><i class="bi bi-three-dots"></i></div>
+                    <div class="preview-body">
+                        <div class="preview-welcome"><div><small>Good morning, future student</small><h2>Your application hub</h2></div><span class="avatar">AS</span></div>
+                        <div class="preview-status"><div class="status-icon"><i class="bi bi-check2"></i></div><div><small>Application status</small><strong>Ready to begin</strong></div><span class="status-pill">Open</span></div>
+                        <div class="preview-columns"><div class="preview-card preview-chart"><small>Application progress</small><strong>0 <span>/ 4 steps</span></strong><div class="progress-line"><span></span></div><p>Start by exploring a course</p></div><div class="preview-card"><small>Recommended</small><i class="bi bi-stars card-spark"></i><strong>Find your fit</strong><p>Explore programmes built for what comes next.</p><a href="{% url 'courses' %}">View courses <i class="bi bi-arrow-up-right"></i></a></div></div>
+                    </div>
+                    <div class="preview-accent"></div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll"><span>Scroll to explore</span><i class="bi bi-arrow-down"></i></div>
+    </div>
+</section>
+
+<section class="numbers-section" data-reveal>
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-6 col-lg-3 number-item"><strong>01</strong><span>Explore programmes</span></div>
+            <div class="col-6 col-lg-3 number-item"><strong>02</strong><span>Create your profile</span></div>
+            <div class="col-6 col-lg-3 number-item"><strong>03</strong><span>Submit your application</span></div>
+            <div class="col-6 col-lg-3 number-item"><strong>04</strong><span>Track your progress</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="feature-section" data-reveal>
+    <div class="container">
+        <div class="section-heading row align-items-end g-3"><div class="col-lg-7"><div class="eyebrow eyebrow-dark"><span></span> A clearer way forward</div><h2>Everything you need to move from curious to <em>committed.</em></h2></div><div class="col-lg-4 ms-auto"><p>Less paperwork, fewer unknowns, and a single home for every important admission update.</p></div></div>
+        <div class="row g-3 feature-grid">
+            <div class="col-md-4" data-reveal data-reveal-delay="80"><article class="feature-card feature-card-dark"><div class="feature-number">01</div><i class="bi bi-compass"></i><h3>Find your direction</h3><p>Compare courses, duration, fees, and seats before you choose your next chapter.</p><a href="{% url 'courses' %}">Explore courses <i class="bi bi-arrow-up-right"></i></a></article></div>
+            <div class="col-md-4" data-reveal data-reveal-delay="160"><article class="feature-card feature-card-coral"><div class="feature-number">02</div><i class="bi bi-file-earmark-text"></i><h3>Apply with clarity</h3><p>Your application is saved securely and submitted directly to the admissions team.</p><a href="{% url 'register' %}">Create account <i class="bi bi-arrow-up-right"></i></a></article></div>
+            <div class="col-md-4" data-reveal data-reveal-delay="240"><article class="feature-card feature-card-sand"><div class="feature-number">03</div><i class="bi bi-activity"></i><h3>Stay in the loop</h3><p>Log in any time to see your application status and the latest decision.</p><a href="{% url 'login' %}">Student login <i class="bi bi-arrow-up-right"></i></a></article></div>
+        </div>
+    </div>
+</section>
+
+<section class="closing-section" data-reveal><div class="container"><div class="closing-panel"><div><div class="eyebrow"><span></span> Your future is not a maybe</div><h2>Ready when<br><em>you are.</em></h2></div><a href="{% url 'register' %}" class="button button-light">Begin your application <i class="bi bi-arrow-up-right"></i></a></div></div></section>
+
+{% endblock %}

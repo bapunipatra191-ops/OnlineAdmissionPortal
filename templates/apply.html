@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Apply | Online Admission Portal{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="card shadow-sm mx-auto" style="max-width: 640px;">
+        <div class="card-body p-4">
+            <h1 class="h3">Apply for {{ course.course_name }}</h1>
+            <p class="text-muted">{{ course.description }}</p>
+            <dl class="row">
+                <dt class="col-6">Course code</dt>
+                <dd class="col-6 text-end">{{ course.course_code }}</dd>
+                <dt class="col-6">Duration</dt>
+                <dd class="col-6 text-end">{{ course.duration }}</dd>
+                <dt class="col-6">Fees</dt>
+                <dd class="col-6 text-end">{{ course.fees }}</dd>
+            </dl>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                <p class="text-muted">Submit this application using your registered student account.</p>
+                <button type="submit" class="btn btn-primary">Submit application</button>
+                <a href="{% url 'courses' %}" class="btn btn-outline-secondary">Back to courses</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

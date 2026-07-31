@@ -1,0 +1,60 @@
+<nav class="navbar navbar-expand-lg portal-nav">
+    <div class="container">
+
+    <a class="navbar-brand" href="{% url 'home' %}">
+            <span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
+            <span>Online <strong>Admission</strong></span>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}"><i class="bi bi-grid-1x2-fill me-1"></i>Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'courses' or request.resolver_match.url_name == 'apply_course' %}active{% endif %}" href="{% url 'courses' %}">Courses</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'register' %}active{% endif %}" href="{% url 'register' %}">How it works</a>
+                </li>
+
+                <li class="nav-item">
+                    {% if request.session.student_id %}
+                    <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}">Dashboard</a>
+                    {% else %}
+                    <a class="nav-link {% if request.resolver_match.url_name == 'login' %}active{% endif %}" href="{% url 'login' %}">Student Login</a>
+                    {% endif %}
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link nav-muted" href="{% url 'admin:index' %}">Admin</a>
+                </li>
+
+                {% if request.session.student_id %}
+                <li class="nav-item">
+                    <a class="nav-cta nav-cta-quiet" href="{% url 'logout' %}">Logout <i class="bi bi-arrow-right"></i></a>
+                </li>
+                {% else %}
+                <li class="nav-item">
+                    <a class="nav-cta" href="{% url 'register' %}">
+                        Start application <i class="bi bi-arrow-up-right"></i>
+                    </a>
+                </li>
+                {% endif %}
+
+            </ul>
+
+        </div>
+
+    </div>
+</nav>

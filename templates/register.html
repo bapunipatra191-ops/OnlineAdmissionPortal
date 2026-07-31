@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Registration{% endblock %}
+
+{% block content %}
+
+<div class="container auth-wrap">
+    <div class="auth-card">
+        <div class="eyebrow eyebrow-dark"><span></span> Step one of your journey</div>
+        <h1>Create your student profile.</h1>
+        <p class="auth-intro">Set up your secure account and start exploring the courses built for what comes next.</p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button class="button button-primary w-100 justify-content-center">
+                Create account <i class="bi bi-arrow-up-right"></i>
+            </button>
+
+        </form>
+        <p class="auth-switch">Already registered? <a href="{% url 'login' %}">Log in here <i class="bi bi-arrow-right"></i></a></p>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Login{% endblock %}
+
+{% block content %}
+<div class="container auth-wrap">
+    <div class="auth-card">
+    <div class="eyebrow eyebrow-dark"><span></span> Welcome back</div>
+    <h1>Continue where<br><em>you left off.</em></h1>
+    <p class="auth-intro">Sign in to review your applications and follow your admission progress.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {{ form.as_p }}
+
+        <button class="button button-primary w-100 justify-content-center">Sign in <i class="bi bi-arrow-right"></i></button>
+    </form>
+    <p class="auth-switch">New to the portal? <a href="{% url 'register' %}">Create an account <i class="bi bi-arrow-right"></i></a></p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container page-wrap dashboard-wrap">
+    <div class="dashboard-heading">
+        <div>
+            <div class="eyebrow eyebrow-dark"><span></span> Student dashboard</div>
+            <h1>Welcome back, <em>{{ student.full_name }}</em></h1>
+            <p>{{ student.email }}</p>
+        </div>
+        <a href="{% url 'courses' %}" class="button button-primary">Explore courses <i class="bi bi-arrow-up-right"></i></a>
+    </div>
+
+    <div class="dashboard-stat"><i class="bi bi-file-earmark-check"></i><div><strong>{{ applications|length }}</strong><span>Applications submitted</span></div><span class="dashboard-stat-note">Keep your momentum going.</span></div>
+
+    <h2 class="dashboard-section-title">My Applications</h2>
+    {% for application in applications %}
+    <div class="application-row">
+        <div class="application-symbol"><i class="bi bi-mortarboard"></i></div>
+        <div class="application-name"><strong>{{ application.course.course_name }}</strong><span>Submitted {{ application.submitted_at|date:"M d, Y" }}</span></div>
+        <span class="status-chip">{{ application.get_status_display }}</span>
+    </div>
+    {% empty %}
+    <div class="empty-state">You have not submitted any applications yet. Explore the courses above to begin.</div>
+    {% endfor %}
+    <div class="dashboard-footer"><span>Need to step away?</span><a href="{% url 'logout' %}">Log out securely <i class="bi bi-arrow-right"></i></a></div>
+</div>
+{% endblock %}

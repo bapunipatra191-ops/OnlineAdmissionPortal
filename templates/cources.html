@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Courses{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<h2 class="text-center mb-5">
+Available Courses
+</h2>
+
+<div class="row">
+
+<div class="col-md-4 mb-4">
+<div class="card shadow">
+<div class="card-body">
+
+<h3>B.Tech CSE</h3>
+<p>Computer Science & Engineering</p>
+
+<a href="{% url 'register' %}" class="btn btn-primary">
+Apply
+</a>
+
+</div>
+</div>
+</div>
+
+<div class="col-md-4 mb-4">
+<div class="card shadow">
+<div class="card-body">
+
+<h3>B.Tech AI & ML</h3>
+<p>Artificial Intelligence & Machine Learning</p>
+
+<a href="{% url 'register' %}" class="btn btn-primary">
+Apply
+</a>
+
+</div>
+</div>
+</div>
+
+<div class="col-md-4 mb-4">
+<div class="card shadow">
+<div class="card-body">
+
+<h3>BCA</h3>
+<p>Bachelor of Computer Applications</p>
+
+<a href="{% url 'register' %}" class="btn btn-primary">
+Apply
+</a>
+
+</div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

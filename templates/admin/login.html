@@ -1,0 +1,60 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    body.login { background: #f7f8f4; }
+    body.login #container { min-width: 0; }
+    body.login #header { padding: 0 28px; }
+    body.login #content { display: grid; min-height: calc(100vh - 68px); place-items: center; padding: 40px 20px; }
+    body.login #content-main { width: min(100%, 420px); }
+    body.login .login-card { padding: 34px; border: 1px solid #dce3df; border-radius: 14px; background: #fff; box-shadow: 0 25px 70px rgba(20,35,43,.1); }
+    body.login .login-card h1 { margin: 0 0 10px; color: #14232b; font-family: "Space Grotesk", sans-serif; font-size: 2rem; }
+    body.login .login-card .login-intro { margin: 0 0 26px; color: #617078; font-size: .82rem; line-height: 1.6; }
+    body.login .form-row { padding: 0 0 15px; border: 0; }
+    body.login .form-row label { display: block; float: none; width: auto; margin-bottom: 7px; color: #91a7a5; font-size: .72rem; }
+    body.login .form-row input { width: 100%; padding: 11px 12px; border: 1px solid #dce3df; border-radius: 7px; color: #14232b; background: #fbfcfa; }
+    body.login .form-row input:focus { outline: 2px solid rgba(13,110,112,.18); border-color: #0d6e70; }
+    body.login .submit-row { margin: 7px 0 0; padding: 0; border: 0; background: transparent; }
+    body.login .submit-row input { width: 100%; padding: 12px; border-radius: 7px; color: #10242a; background: #2eb8a3; font-weight: 700; }
+    body.login .submit-row input:hover { background: #65d2c0; }
+    body.login .password-reset-link { margin-top: 18px; text-align: center; }
+    body.login .password-reset-link a { color: #f5ca62; font-size: .73rem; }
+    body.login .errornote { margin-bottom: 20px; }
+    body.login #footer { display: block; padding: 0 20px 28px; color: #87928f; text-align: center; font-size: .68rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="login-card">
+    <div class="admin-brand-mark"><i class="bi bi-shield-lock-fill"></i></div>
+    <h1>Welcome back</h1>
+    <p class="login-intro">Sign in to manage courses, students, and admission applications.</p>
+    {% if form.errors and not form.non_field_errors %}
+    <p class="errornote">Please enter a correct username and password.</p>
+    {% endif %}
+    {% if form.non_field_errors %}
+    {{ form.non_field_errors }}
+    {% endif %}
+    <form action="{{ app_path }}" method="post" id="login-form">
+        {% csrf_token %}
+        <div class="form-row">
+            {{ form.username.errors }}
+            {{ form.username.label_tag }}
+            {{ form.username }}
+        </div>
+        <div class="form-row">
+            {{ form.password.errors }}
+            {{ form.password.label_tag }}
+            {{ form.password }}
+            <input type="hidden" name="next" value="{{ next }}">
+        </div>
+        <div class="submit-row">
+            <input type="submit" value="Sign in to admin">
+        </div>
+    </form>
+    {% url 'admin:password_reset' as password_reset_url %}
+    {% if password_reset_url %}<p class="password-reset-link"><a href="{{ password_reset_url }}">Forgotten your password?</a></p>{% endif %}
+</div>
+{% endblock %}

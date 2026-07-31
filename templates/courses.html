@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Courses | Online Admission Portal{% endblock %}
+
+{% block content %}
+<div class="container page-wrap">
+    <div class="page-heading row align-items-end g-4">
+        <div class="col-lg-8">
+            <div class="eyebrow eyebrow-dark"><span></span> Find your direction</div>
+            <h1>Choose the course<br><em>that moves you forward.</em></h1>
+        </div>
+        <div class="col-lg-4">
+            <p>Compare the details, find your fit, and take the first step with a secure application.</p>
+        </div>
+    </div>
+
+    <div class="row g-4 course-grid">
+        {% for course in courses %}
+        <div class="col-md-6 col-lg-4">
+            <article class="course-card h-100">
+                <div class="course-card-body d-flex flex-column">
+                    <div class="course-card-top"><span class="course-code">{{ course.course_code }}</span><i class="bi bi-arrow-up-right"></i></div>
+                    <div class="course-icon"><i class="bi bi-mortarboard"></i></div>
+                    <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                        <h2>{{ course.course_name }}</h2>
+                    </div>
+                    <p class="text-muted flex-grow-1">{{ course.description }}</p>
+                    <dl class="course-facts mb-4">
+                        <div><dt>Duration</dt><dd>{{ course.duration }}</dd></div>
+                        <div><dt>Fees</dt><dd>{{ course.fees }}</dd></div>
+                        <div><dt>Seats</dt><dd>{{ course.seats }}</dd></div>
+                    </dl>
+                    <a href="{% url 'apply_course' course.id %}" class="course-apply">View course & apply <i class="bi bi-arrow-up-right"></i></a>
+                </div>
+            </article>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="empty-state">
+                Courses will be announced soon. Please check back later.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
