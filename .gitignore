@@ -1,3 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+Scripts/
+Lib/
+pyvenv.cfg
+
+# Distribution / packaging
+*.egg-info/
+dist/
+build/
+
+# Django
+staticfiles/
+media/
+db.sqlite3
+
+# VS Code
+.vscode/
+
+# env files
+.env
 __pycache__/
 *.pyc
 *.pyo
